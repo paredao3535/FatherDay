@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สุขสันต์วันพ่อ 2026 · บ้านยังน้อยรักพ่ออาร์ท</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky1:#bfe6ff;--sky2:#fff0e0;--hill1:#a9e2a0;--hill2:#7fd38a;--ink:#5a3b2e;--card:#fffaf3;--cloud:#fff;--sun:#ffd36b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky1:#27345f;--sky2:#5b4a7a;--hill1:#4f8f6a;--hill2:#3d7a5a;--ink:#4a3328;--cloud:#d9def5;--sun:#f6e7a6}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--sky1);font-family:'Mali','Sarabun','Noto Sans Thai',sans-serif;color:var(--ink);overflow:hidden}
+.stage{position:relative;height:100%;width:100%;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 70%)}
+.sun{position:absolute;right:8vw;top:20vh;width:74px;height:74px;border-radius:50%;background:var(--sun);
+box-shadow:inset -8px -10px 0 rgba(230,150,40,.35),inset 6px 6px 0 rgba(255,255,255,.5),0 0 0 14px rgba(255,220,120,.3),0 14px 26px rgba(255,170,60,.35);animation:bob 5s ease-in-out infinite}
+.cloud{position:absolute;left:-200px;width:130px;height:46px;border-radius:40px;background:var(--cloud);
+box-shadow:inset -8px -9px 0 rgba(150,180,225,.35),inset 5px 5px 0 rgba(255,255,255,.8),0 12px 18px rgba(110,140,200,.25);animation:drift linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;box-shadow:inherit}
+.cloud:before{width:58px;height:58px;left:18px;top:-28px}.cloud:after{width:44px;height:44px;left:66px;top:-20px}
+.hill{position:absolute;left:-30%;width:160%;border-radius:50% 50% 0 0/100% 100% 0 0;animation:sway 9s ease-in-out infinite}
+.h1{bottom:0;height:40vh;background:var(--hill1);box-shadow:inset 0 14px 0 rgba(255,255,255,.28)}
+.h2{bottom:-6vh;height:34vh;background:var(--hill2);box-shadow:inset 0 14px 0 rgba(255,255,255,.25),inset 0 -20px 0 rgba(0,0,0,.08);animation-duration:7s;animation-direction:reverse}
+.fl{position:absolute;bottom:0;pointer-events:none;font-size:22px;animation:wob 3s ease-in-out infinite;transform-origin:bottom}
+#house{position:absolute;left:50%;bottom:22vh;width:min(66vw,400px);transform:translateX(-50%);animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 12px 0 rgba(90,60,40,.1)) drop-shadow(0 18px 18px rgba(90,60,40,.25))}
+.smoke{animation:smoke 3.2s ease-out infinite;opacity:0}
+header{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:0;right:0;text-align:center;z-index:5;padding:0 12px}
+h1{margin:0;font-weight:700;line-height:1.25;color:#ff8f6b;font-size:clamp(28px,8.6vw,58px);
+text-shadow:0 2px 0 #f2733f,0 4px 0 #d9602f,0 6px 0 #bf4f26,0 12px 14px rgba(120,60,30,.3),-2px -2px 0 #ffc2a8}
+h1 small{display:block;font-size:.52em;color:#6fb3ff;text-shadow:0 2px 0 #4a92e8,0 4px 0 #3a7bcf,0 8px 12px rgba(40,80,150,.3),-1px -1px 0 #cfe6ff}
+#bubble{position:absolute;left:50%;top:clamp(120px,24vh,190px);width:min(90vw,440px);transform:translateX(-50%);z-index:6;
+background:var(--card);color:#5a3b2e;border-radius:34px;padding:16px 22px 18px;text-align:center;
+box-shadow:inset -6px -8px 0 rgba(230,190,150,.35),inset 5px 5px 0 #fff,0 12px 0 rgba(150,100,60,.12),0 20px 28px rgba(110,70,40,.25)}
+#bubble:after{content:"";position:absolute;left:50%;bottom:-16px;width:30px;height:30px;background:var(--card);border-radius:8px;transform:translateX(-50%) rotate(45deg);box-shadow:inset -5px -5px 0 rgba(230,190,150,.35)}
+#bubble b{display:block;font-size:1.1rem;color:#ff7a50;margin-bottom:4px}
+#bubble p{margin:0;font-size:clamp(.98rem,3.8vw,1.15rem);line-height:1.6}
+#bubble.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+#row{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 2.5vh);display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,1.5vw,18px);z-index:4;padding:0 6px}
+.ch{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:clamp(62px,17.5vw,150px);position:relative}
+.ch:focus-visible{outline:4px solid #6fb3ff;outline-offset:4px;border-radius:20px}
+.ch .w{width:100%;transform-origin:50% 100%;animation:idle 3s ease-in-out infinite;filter:drop-shadow(0 7px 0 rgba(70,50,30,.1)) drop-shadow(0 12px 10px rgba(70,50,30,.25))}
+.ch:nth-child(2n) .w{animation-delay:-1s}.ch:nth-child(3n) .w{animation-delay:-2s}
+.ch.dance .w{animation:dance 1.5s ease-in-out}
+.ch svg{display:block;width:100%;height:auto;overflow:visible}
+.ch span{margin-top:2px;font-weight:700;font-size:clamp(.72rem,2.9vw,1rem);background:var(--card);color:#5a3b2e;border-radius:14px;padding:1px 10px;box-shadow:inset -2px -3px 0 rgba(230,190,150,.4),0 3px 0 rgba(120,80,40,.15)}
+.wag{transform-origin:100px 96px;animation:wag .5s ease-in-out infinite alternate}
+.ch.dance .wag{animation-duration:.12s}
+.fx{position:absolute;pointer-events:none;z-index:7;animation:rise 1.8s ease-out forwards;font-size:22px}
+.bg{position:absolute;pointer-events:none;bottom:-30px;animation:float linear infinite;z-index:1}
+@keyframes drift{to{transform:translateX(calc(100vw + 400px))}}
+@keyframes sway{50%{transform:translateX(3%)}}
+@keyframes bob{50%{translate:0 -8px}}
+@keyframes wob{50%{transform:rotate(8deg)}0%,100%{transform:rotate(-8deg)}}
+@keyframes smoke{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(14px,-46px) scale(1.4)}}
+@keyframes idle{50%{transform:scale(1.03,.97)}}
+@keyframes dance{0%,100%{transform:rotate(0)}10%{transform:translateY(-22px) rotate(-12deg) scale(1.08,.94)}20%{transform:translateY(0) rotate(0) scale(.92,1.08)}30%{transform:translateY(-22px) rotate(12deg) scale(1.08,.94)}40%{transform:translateY(0) rotate(0) scale(.92,1.08)}55%{transform:translateY(-16px) rotate(-9deg)}70%{transform:translateY(0) rotate(9deg)}85%{transform:translateY(-8px) rotate(-4deg)}}
+@keyframes wag{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes pop{0%{transform:translateX(-50%) scale(.7);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+@keyframes rise{0%{opacity:1;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-110px) scale(1.3) rotate(var(--r))}}
+@keyframes float{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-105vh) translateX(var(--dx));opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="sun"></div>
+  <div class="cloud" style="top:20vh;animation-duration:42s;animation-delay:-8s"></div>
+  <div class="cloud" style="top:34vh;transform:scale(.7);animation-duration:58s;animation-delay:-30s"></div>
+  <div class="cloud" style="top:12vh;transform:scale(.55);animation-duration:70s;animation-delay:-50s"></div>
+  <div class="hill h1"></div>
+  <div class="hill h2"></div>
+  <svg id="house" viewBox="0 0 300 250" aria-hidden="true"></svg>
+  <header><h1>สุขสันต์วันพ่อ 2026<small>บ้านยังน้อยรักพ่ออาร์ท</small></h1></header>
+  <div id="bubble"><b>แตะที่คนในบ้านได้เลย</b><p>มาอ่านคำอวยพรให้พ่ออาร์ทกัน</p></div>
+  <div id="row"></div>
+</div>
+<script>
+const C=(t,a,c)=>`<${t} ${a} fill="${c}"/><${t} ${a} fill="url(#hl)"/><${t} ${a} fill="url(#sh)"/>`;
+const DEFS=`<defs><radialGradient id="hl" cx=".3" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="sh" cx=".35" cy=".3" r=".85"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5a2a10" stop-opacity=".28"/></radialGradient></defs>`;
+const SKIN='#ffd2b0',DK='#4a3328',F='M26 54Q26 22 60 22Q94 22 94 54Q78 38 60 42Q42 38 26 54Z';
+const face=(m)=>`<circle cx="48" cy="62" r="4.6" fill="${DK}"/><circle cx="72" cy="62" r="4.6" fill="${DK}"/><circle cx="49.5" cy="60.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="60.5" r="1.6" fill="#fff"/><ellipse cx="38" cy="73" rx="7" ry="4.5" fill="#ff9aa2" opacity=".6"/><ellipse cx="82" cy="73" rx="7" ry="4.5" fill="#ff9aa2" opacity=".6"/>${m||''}<path d="M52 74Q60 83 68 74" stroke="${DK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+function person(o){
+ let back='',front='';
+ if(o.style==='mom'){back=C('circle','cx="60" cy="58" r="38"',o.hair)+C('circle','cx="60" cy="18" r="14"',o.hair)}
+ if(o.style==='sis'){back=C('rect','x="22" y="36" width="76" height="84" rx="32"',o.hair)}
+ if(o.style==='bro'){front=C('circle','cx="60" cy="22" r="9"',o.hair)}
+ if(o.style==='sis'){front+=C('ellipse','cx="86" cy="32" rx="11" ry="7" transform="rotate(-25 86 32)"','#ff8fb1')+C('ellipse','cx="104" cy="24" rx="9" ry="6" transform="rotate(25 104 24)"','#ff8fb1')+C('circle','cx="94" cy="29" r="5"','#ffb3cc')}
+ const mus=o.style==='dad'?C('ellipse','cx="60" cy="72" rx="13" ry="4.5"',o.hair):'';
+ const sk=o.style==='sis'?`<path d="M30 112Q60 100 90 112L98 148Q60 160 22 148Z" fill="url(#hl)"/>`:'';
+ return `<svg viewBox="0 0 120 170">${back}${C('rect','x="42" y="136" width="15" height="26" rx="7"',o.pants)}${C('rect','x="63" y="136" width="15" height="26" rx="7"',o.pants)}${C('rect','x="30" y="88" width="60" height="58" rx="26"',o.shirt)}${C('ellipse','cx="25" cy="114" rx="9" ry="17" transform="rotate(14 25 114)"',o.shirt)}${C('ellipse','cx="95" cy="114" rx="9" ry="17" transform="rotate(-14 95 114)"',o.shirt)}${C('circle','cx="21" cy="132" r="7.5"',SKIN)}${C('circle','cx="99" cy="132" r="7.5"',SKIN)}${C('circle','cx="26" cy="64" r="8"',SKIN)}${C('circle','cx="94" cy="64" r="8"',SKIN)}${C('circle','cx="60" cy="58" r="34"',SKIN)}${C('path','d="'+F+'"',o.hair)}${front}${face(mus)}</svg>`;
+}
+function dog(){
+ const O='#ffb067',W='#fffaf3';
+ return `<svg viewBox="0 0 120 135"><g class="wag">${C('circle','cx="100" cy="94" r="15"',O)}${C('circle','cx="108" cy="82" r="9"',W)}</g>${C('ellipse','cx="26" cy="48" rx="14" ry="22" transform="rotate(-20 26 48)"',O)}${C('ellipse','cx="94" cy="48" rx="14" ry="22" transform="rotate(20 94 48)"',O)}${C('ellipse','cx="60" cy="102" rx="38" ry="27"',W)}${C('circle','cx="28" cy="110" r="12"',W)}${C('circle','cx="92" cy="110" r="12"',W)}${C('circle','cx="44" cy="124" r="11"',W)}${C('circle','cx="76" cy="124" r="11"',W)}${C('circle','cx="60" cy="62" r="35"',W)}${C('circle','cx="30" cy="74" r="13"',W)}${C('circle','cx="90" cy="74" r="13"',W)}${C('circle','cx="42" cy="92" r="12"',W)}${C('circle','cx="78" cy="92" r="12"',W)}${C('circle','cx="48" cy="30" r="12"',W)}${C('circle','cx="72" cy="30" r="12"',W)}${C('ellipse','cx="44" cy="52" rx="16" ry="14" transform="rotate(-15 44 52)"',O)}${C('ellipse','cx="60" cy="34" rx="12" ry="8"',O)}${C('ellipse','cx="60" cy="78" rx="16" ry="12"','#fff3e6')}<ellipse cx="60" cy="86" rx="5.5" ry="7" fill="#ff8fa3"/><circle cx="46" cy="58" r="4.6" fill="${DK}"/><circle cx="74" cy="58" r="4.6" fill="${DK}"/><circle cx="47.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="75.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="71" rx="6.5" ry="4.8" fill="${DK}"/><path d="M60 75V79M52 80Q60 86 68 80" stroke="${DK}" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="72" rx="6" ry="4" fill="#ff9aa2" opacity=".5"/><ellipse cx="82" cy="72" rx="6" ry="4" fill="#ff9aa2" opacity=".5"/></svg>`;
+}
+const CAST=[
+ {n:'แม่ต้า',w:1,t:'ขอบคุณพ่อ ที่ดูแลแม่และลูกมาเป็นอย่างดี ขอให้พ่อสุขภาพแข็งแรง ให้โชคดีในทุกวัน รักพ่อมากที่สุดในโลก',svg:person({style:'mom',shirt:'#ff9ec0',pants:'#8fa8ff',hair:'#5a3a2c'})},
+ {n:'พี่แพร',w:1,t:'สุขสันต์วันพ่อจ้า สุขภาพแข็งแรง รักษาสุขภาพให้ดี รักพ่อมากๆจ้า',svg:person({style:'sis',shirt:'#c9a6ff',pants:'#ffd36b',hair:'#3f2a22'})},
+ {n:'พ่ออาร์ท',w:1.18,t:'สุขสันต์วันพ่อนะครับพ่ออาร์ท วันนี้พักผ่อนเต็มที่ ทุกคนในบ้านรักพ่อนะ',svg:person({style:'dad',shirt:'#6fb3ff',pants:'#5b6aa8',hair:'#3d2a22'})},
+ {n:'น้องภู',w:.82,t:'สุขสันต์วันพ่อ ขอให้พ่อสุขภาพแข็งแรงอยู่ด้วยกันไปนานๆ ช่วงนี้งดกินเบียร์ด้วย กลับบ้านมาอยู่ด้วยกันบ่อยๆนะ รักพ่อนะครับ',svg:person({style:'bro',shirt:'#7fd9a8',pants:'#ff9f7a',hair:'#3f2a22'})},
+ {n:'สกาย',w:.78,t:'ขอบคุณพ่อที่ซื้อไก่ให้หนูกินทุกวัน กายรักพ่อคับ',svg:dog()}
+];
+const row=document.getElementById('row'),bub=document.getElementById('bubble'),stage=document.getElementById('stage');
+const HEARTS=['♥','♥','✦','♥'],COL=['#ff7f9f','#ff9f6b','#ffd36b','#8cc8ff','#c9a6ff'];
+CAST.forEach(c=>{
+ const b=document.createElement('button');b.className='ch';b.type='button';b.setAttribute('aria-label',c.n);
+ b.style.width=`calc(clamp(62px,17.5vw,150px) * ${c.w})`;
+ b.innerHTML=`<div class="w">${c.svg}</div><span>${c.n}</span>`;
+ b.onclick=()=>{
+  document.querySelectorAll('.ch.dance').forEach(x=>x.classList.remove('dance'));
+  void b.offsetWidth;b.classList.add('dance');setTimeout(()=>b.classList.remove('dance'),1500);
+  bub.innerHTML=`<b>${c.n}</b><p>${c.t}</p>`;bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop');
+  const r=b.getBoundingClientRect();
+  for(let i=0;i<7;i++){const s=document.createElement('div');s.className='fx';s.textContent=HEARTS[i%4];
+   s.style.cssText+=`left:${r.left+r.width*(.15+Math.random()*.7)}px;top:${r.top+r.height*.2}px;color:${COL[i%5]};--r:${(Math.random()*60-30)|0}deg;animation-delay:${i*60}ms;text-shadow:0 2px 0 rgba(0,0,0,.12)`;
+   stage.appendChild(s);setTimeout(()=>s.remove(),2200)}
+ };
+ row.appendChild(b);
+});
+// house
+document.getElementById('house').innerHTML=DEFS+
+ `<ellipse cx="150" cy="238" rx="130" ry="10" fill="rgba(60,90,50,.25)"/>`+
+ C('rect','x="206" y="40" width="28" height="60" rx="8"','#e9876a')+
+ [0,1,2].map(i=>`<circle class="smoke" cx="220" cy="34" r="9" fill="#fff" style="animation-delay:${i*1.05}s"/>`).join('')+
+ C('rect','x="40" y="100" width="220" height="136" rx="30"','#fff0d8')+
+ C('path','d="M18 112L150 18L282 112Q150 90 18 112Z" stroke="#ff9d78" stroke-width="22" stroke-linejoin="round"','#ff9d78').replace(/fill="[^"]+"/g,m=>m)+
+ C('rect','x="128" y="158" width="48" height="78" rx="22"','#8fc4ff')+
+ `<circle cx="164" cy="200" r="4" fill="#ffd36b"/>`+
+ C('rect','x="62" y="136" width="46" height="46" rx="14"','#bfe6ff')+C('rect','x="192" y="136" width="46" height="46" rx="14"','#bfe6ff')+
+ `<path d="M85 138V180M62 159H108M215 138V180M192 159H238" stroke="#fff" stroke-width="4"/>`+
+ C('circle','cx="150" cy="90" r="16"','#fff')+`<text x="150" y="97" text-anchor="middle" font-size="20" fill="#ff7f9f">♥</text>`;
+// background motion
+const bg=['♥','♥','✦','☁','♥'];
+for(let i=0;i<14;i++){const s=document.createElement('div');s.className='bg';s.textContent=bg[i%5];
+ s.style.cssText+=`left:${Math.random()*96}vw;font-size:${14+Math.random()*20}px;color:${COL[i%5]};--dx:${(Math.random()*80-40)|0}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*16}s;text-shadow:0 2px 0 rgba(0,0,0,.1)`;
+ s.style.color=s.textContent==='☁'?'#fff':COL[i%5];stage.appendChild(s)}
+['🌷','🌼','🌸','🌻','🌷','🌼'].forEach((e,i)=>{const f=document.createElement('div');f.className='fl';f.textContent=e;
+ f.style.cssText+=`left:${6+i*17}%;bottom:${3+(i%3)*4}vh;animation-delay:${-i*.5}s;z-index:${i%2?3:2}`;stage.appendChild(f)});
+</script>
+</body>
+</html>
